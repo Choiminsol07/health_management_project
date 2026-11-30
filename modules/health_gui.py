@@ -5,8 +5,6 @@
 - 표 시각화 (Treeview): 등록된 건강 정보를 엑셀 표 격자 형태로 출력하고 스크롤바 연동
 - 이벤트 바인딩: 표의 행 클릭 시 입력창에 데이터가 자동 입력되도록 연동
 - 로직 호출 및 피드백: 사용자 액션을 모듈 2(로직)로 전달하고 성공/실패 여부를 안내
-
-클래스
 '''
 
 import tkinter as tk
@@ -17,6 +15,11 @@ root = tk.Tk()
 root.title("건강관리 프로그램")
 
 # 화면 크기에 따라 프로그램 창 크기를 조절
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 모니터의 화면 해상도에 따라 프로그램 창 크기를 조절하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter에서 화면 해상도를 확인하고 프로그램 창의 최소 크기와 최대 크기를 제한하여 화면 크기에 따라 창 크기를 조절하는 방법 설명해줘.
+# 작성일: 2026-11-29
 window_width = max(600, min(1000, root.winfo_screenwidth() - 40))
 window_height = max(500, min(850, root.winfo_screenheight() - 80))
 root.geometry(f"{window_width}x{window_height}")
@@ -42,6 +45,12 @@ scrollbar.pack(side="right", fill="y")
 
 # Canvas 안에 실제 화면 내용을 넣을 Frame 생성
 content_frame = tk.Frame(canvas, bg=BG)
+
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: Canvas 안에 Frame을 배치하여 화면을 스크롤할 수 있도록 구성하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter에서 Canvas 안에 Frame을 넣을 때 create_window()가 어떤 역할을 하는지 설명해줘.
+# 작성일: 2026-11-29
 content_window = canvas.create_window((0, 0), window=content_frame, anchor="nw")
 
 # 화면에 들어있는 내용의 크기에 맞춰 스크롤 범위 설정
@@ -49,10 +58,20 @@ def update_scroll_region(event):
     canvas.configure(scrollregion=canvas.bbox("all"))
 
 # 창 크기가 변경되면 내부 화면의 너비도 함께 변경
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 창 크기가 변경될 때 Canvas 안에 있는 Frame의 너비도 함께 변경하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter Canvas 안에 넣은 Frame의 너비를 창 크기에 맞게 변경하려면 itemconfigure()를 어떻게 사용해야 하는지 설명해줘.
+# 작성일: 2026-11-29
 def resize_content(event):
     canvas.itemconfigure(content_window, width=event.width)
 
 # 마우스 휠을 이용해 화면을 위아래로 이동
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 마우스 휠을 이용한 화면 스크롤 기능을 구현하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter에서 마우스 휠 이벤트를 이용하여 Canvas 화면을 위아래로 이동시키는 방법과 event.delta의 의미를 설명해줘.
+# 작성일: 2026-11-29
 def scroll_with_mousewheel(event):
     if event.widget != tree:
         canvas.yview_scroll(-1 if event.delta > 0 else 1, "units")
@@ -77,6 +96,11 @@ tk.Label(
 ).pack(anchor="w", padx=15)
 
 # 통계 정보를 보여주는 카드 화면 생성 함수
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 반복되는 통계 화면의 구성 코드를 함수로 만들고 생성된 Label을 반환하여 통계 값을 변경하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter에서 통계 카드 화면을 함수로 생성하고, 생성된 Label을 반환하여 나중에 통계 값을 변경할 수 있도록 하는 방법 설명해줘.
+# 작성일: 2026-11-29
 def create_card(parent, title, color, bg, unit=""):
 
     card = tk.Frame(parent, bg=bg, height=100)
@@ -102,6 +126,11 @@ def create_card(parent, title, color, bg, unit=""):
     return value_label
 
 # 버튼을 생성하고 기능을 연결하는 함수
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 여러 버튼에 반복되는 생성 코드를 함수로 만들고 버튼을 눌렀을 때 실행할 기능을 연결하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter에서 버튼을 생성하는 함수를 만들고 command에 전달된 함수를 버튼 클릭 시 실행하도록 연결하는 방법 설명해줘.
+# 작성일: 2026-11-29
 def create_button(parent, text, color, command=None):
 
     btn = tk.Button(
@@ -184,7 +213,7 @@ style.configure(
     foreground="white", font=("맑은 고딕", 11, "bold")
 )
 
-# 표에서 선택한 행의 색상 변경
+# 표의 행 선택 시 색상 변경
 style.map(
     "Treeview",
     background=[("selected", "steelblue4")],
@@ -209,6 +238,11 @@ search_entry = tk.Entry(
 search_entry.pack(side="left", fill="x", expand=True, ipady=8)
 
 # 이름 또는 식별번호를 이용해 건강정보 검색
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 리스트에 저장된 건강정보를 검색어와 비교하여 이름 또는 식별번호를 기준으로 검색하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: 파이썬 리스트에 저장된 튜플 데이터에서 이름이나 식별번호에 검색어가 포함되어 있는지 확인하고 Treeview에 결과를 출력하는 방법 설명해줘.
+# 작성일: 2026-11-29
 def search_record():
 
     keyword = search_entry.get().strip()
@@ -246,6 +280,11 @@ records = []
 next_number = 1
 
 # 키와 몸무게를 이용해 BMI와 비만도 계산
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: BMI 계산 공식을 적용하고 조건문을 이용하여 계산 결과에 따른 비만도를 분류하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: 파이썬에서 키와 몸무게를 이용해 BMI를 계산하고 if문을 사용하여 저체중, 정상, 과체중, 비만으로 분류한 뒤 두 값을 반환하는 함수 설명해줘.
+# 작성일: 2026-11-29
 def calculate_bmi(height, weight):
 
     # BMI 계산 공식 적용
@@ -265,6 +304,11 @@ def calculate_bmi(height, weight):
     return round(bmi, 2), status
 
 # 등록된 건강정보를 이용해 통계 값 갱신
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: 리스트에 저장된 건강정보를 반복문으로 확인하여 등록 인원과 평균 BMI 및 몸무게를 계산하고 화면에 갱신하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: 파이썬 리스트에 저장된 튜플 데이터를 반복문으로 확인하여 BMI와 몸무게의 합계를 구하고 평균값을 계산한 뒤 Tkinter Label에 표시하는 방법 설명해줘.
+# 작성일: 2026-11-29
 def update_stats():
 
     # 현재 등록된 인원 수 계산
@@ -307,6 +351,11 @@ def register_record():
         return
 
     # 키와 몸무게를 숫자로 변환하고 입력값 검사
+    # AI 사용 주석
+    # AI 종류: ChatGPT (GPT-6)
+    # AI 사용 목적: 사용자 입력값을 숫자로 변환하고 잘못된 입력이 발생했을 때 예외 처리를 이용하여 프로그램이 종료되지 않도록 하는 방법을 이해하기 위해 사용함.
+    # 사용한 프롬프트: 파이썬에서 try와 except ValueError를 사용하여 키와 몸무게 입력값이 숫자인지 확인하고 0 이하의 값도 검사하는 방법 설명해줘.
+    # 작성일: 2026-11-29
     try:
         height = float(height)
         weight = float(weight)
@@ -364,6 +413,11 @@ def clear_entry():
     weight_entry.delete(0, tk.END)
 
 # 표에서 선택한 건강정보를 입력창에 불러오기
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: Treeview에서 선택한 행의 데이터를 가져와 각 입력창에 다시 넣는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter Treeview에서 선택한 행의 데이터를 tree.selection()과 tree.item()을 이용해 가져오고 Entry 입력창에 표시하는 방법 설명해줘.
+# 작성일: 2026-11-29
 def select_record(event):
 
     selected = tree.selection()
@@ -427,17 +481,14 @@ def update_record():
     bmi, status = calculate_bmi(height, weight)
 
     # 수정된 건강정보를 튜플로 저장
-    updated_data = (
-        patient_id,
-        name,
-        gender,
-        height,
-        weight,
-        bmi,
-        status
-    )
+    updated_data = (patient_id,name,gender,height,weight,bmi,status)
 
     # 리스트에서 기존 정보를 찾아 수정된 정보로 교체
+    # AI 사용 주석
+    # AI 종류: ChatGPT (GPT-6)
+    # AI 사용 목적: enumerate()를 이용해 리스트의 인덱스와 데이터를 함께 확인하고 식별번호를 기준으로 기존 건강정보를 수정하는 방법을 이해하기 위해 사용함.
+    # 사용한 프롬프트: 파이썬에서 enumerate()를 이용하여 리스트에 저장된 튜플 데이터를 반복문으로 확인하고 특정 식별번호와 일치하는 데이터를 찾아 수정하는 방법 설명해줘.
+    # 작성일: 2026-11-29
     for index, record in enumerate(records):
         if record[0] == patient_id:
             records[index] = updated_data
@@ -462,6 +513,11 @@ def update_record():
     messagebox.showerror("수정 오류", "선택한 정보를 찾을 수 없습니다.")
 
 # 표에서 행을 선택하면 입력창에 정보를 불러오도록 연결
+# AI 사용 주석
+# AI 종류: ChatGPT (GPT-6)
+# AI 사용 목적: Treeview에서 행을 선택했을 때 해당 이벤트가 발생하고 지정한 함수가 실행되도록 연결하는 방법을 이해하기 위해 사용함.
+# 사용한 프롬프트: Tkinter에서 tree.bind("<<TreeviewSelect>>", 함수)를 이용하여 표에서 행을 선택했을 때 함수를 실행하는 이벤트 바인딩 방법 설명해줘.
+# 작성일: 2026-11-29
 tree.bind("<<TreeviewSelect>>", select_record)
 
 # 건강정보 입력 화면 구성
